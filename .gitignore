@@ -1,0 +1,10 @@
+.Rproj.user
+.Rhistory
+.RData
+.DS_Store
+runs/
+figures/
+.venv*/
+__pycache__/
+.pytest_cache/
+.cache*/

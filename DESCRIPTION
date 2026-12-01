@@ -1,0 +1,20 @@
+Package: muglip
+Title: Exact Learning of Time Series Graphs via Integer Programming
+Version: 0.1.0
+Authors@R: c(
+    person("Lucas", "Kook", , "lucasheinrich.kook@gmail.com", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0002-7546-7356")),
+    person("S\u00f8ren Wengel", "Mogensen", role = "aut"))
+Description: Exact learning of directed mixed graphs under mu-separation
+    from tests of conditional Granger non-causality, by integer programming
+    (min-length and cut encodings). Reproducibility materials for the paper
+    'Exact Learning of Time Series Graphs via Integer Programming'.
+License: GPL-3
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Depends: R (>= 4.2.0)
+Imports: stats, utils, parallel, comets, data.table, dplyr, expm, Formula, future, future.apply, igraph, jsonlite, Matrix, MatrixExtra
+Suggests: testthat (>= 3.0.0), gurobi, forecast
+Remotes: github::LucasKook/comets@5eb19ab2d5a6b48a24a2a6d0d6b227205960aaa3
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.0

@@ -1,0 +1,4 @@
+# Pinned versions for the glipcut solver (inst/code/setup-python-glipcut.sh)
+gurobipy==13.0.3
+numpy==2.5.4
+networkx==3.7
