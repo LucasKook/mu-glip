@@ -2,7 +2,7 @@
 ### Additional analyses of the appendix: robustness bound and exact
 ### alternatives (after e1.sh), full-conditioning Granger baseline (after
 ### e2.sh; also runs the VAR(1) panel with bidirected-edge probability 0.3,
-### without LPCMCI), and the nonlinear experiment with the GCM test.
+### without LPCMCI, and mu-GLIP with log weights on both panels), and the nonlinear experiment with the GCM test.
 ### Usage (from the package root): bash reproduce/extensions.sh
 ###   (WORKERS default 8 for the parallel R steps)
 set -uo pipefail
@@ -24,6 +24,16 @@ for s in design data cache fit select analyse; do
 done
 Rscript inst/code/dmg-granger-baseline.R "$root/data" "$root" "$a/granger-bid0p3" "$w" 0.3
 Rscript inst/code/appendix/granger-population.R "$root/data" "$a/granger-bid0p3" 0.3
+# mu-GLIP with log weights on both panels (column "log"; 1,350 fits, 300 s each,
+# most well under a second).
+g="$a/granger-log"
+for k in 3:1 4:2 5:3; do
+  Rscript inst/code/dmg-server-cache.R "$g/constraint-cache" "$k"
+done
+{ for i in $(ls runs/e2-var1/data | grep -E '_bid0(p1)?_'); do echo "runs/e2-var1/data $i"; done
+  for i in $(ls "$root/data"); do echo "$root/data $i"; done
+} | xargs -n 2 -P 4 Rscript inst/code/appendix/granger-log.R fit "$g"
+Rscript inst/code/appendix/granger-log.R summary "$g"
 
 # Nonlinear VAR(1) with the GCM test (App. "Nonlinear dynamics and a
 # nonparametric test"): 400 series, mu-GLIP 60 s per fit, about an hour.

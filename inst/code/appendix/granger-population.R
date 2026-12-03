@@ -27,10 +27,12 @@ res <- do.call(rbind, parallel::mclapply(ids, function(id) {
   G <- list(M1 = diag(d), M2 = diag(d))
   dimnames(G$M1) <- dimnames(G$M2) <- list(V, V)
   G$M1[cbind(full$from, full$to)] <- as.numeric(full$p.value <= .01)
-  sc <- dmg_target_scores(G, target, d - 2L)
+  raw <- dmg_target_scores(G, target, d - 2L)
+  # Greatest element of the Granger graph's class, as for the other methods.
+  sc <- dmg_target_scores(find_max_dmg(G, d - 2L), target, d - 2L)
   data.frame(data_id = id, d = d,
              bidirected = sum(x$graph$M2[upper.tri(x$graph$M2)]),
-             sep = sc$sep, shd = sc$shd)
+             sep = sc$sep, shd = sc$shd, shd_raw = raw$shd)
 }, mc.cores = 4))
 summ <- aggregate(cbind(sep, shd, other_class = sep > 0) ~ d, res, mean)
 print(summ, digits = 3)

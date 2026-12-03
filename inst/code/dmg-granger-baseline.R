@@ -1,9 +1,10 @@
 ### Full-conditioning Granger baseline on the finite-sample VAR(1) panel.
 ### X_i -> X_j iff the F-test of the lags of X_i, given the lags of all other
 ### processes (the query with C = V \ {i}), rejects at alpha = .01; no
-### bidirected edges (the baseline assumes causal sufficiency). Scored by SEP
-### and SHD against the greatest element of the true class, as mu-GLIP and
-### mu-FCI. The data are regenerated with dmg-server-prepare.R from the paper's
+### bidirected edges (the baseline assumes causal sufficiency). Like mu-GLIP and
+### mu-FCI, the graph is replaced by the greatest element of its class before
+### scoring (SHD against the greatest element of the true class; SEP is
+### unchanged); the SHD of the raw graph is kept as granger_shd_raw. The data are regenerated with dmg-server-prepare.R from the paper's
 ### design; the mu-FCI graph is rebuilt from them and checked against the
 ### stored paper scores.
 ### Usage (repo root):
@@ -43,13 +44,16 @@ rows <- parallel::mclapply(ids, function(id) {
   G <- list(M1 = diag(d), M2 = diag(d))
   dimnames(G$M1) <- dimnames(G$M2) <- list(V, V)
   G$M1[cbind(full$from, full$to)] <- as.numeric(full$p.value <= alpha)
-  sc <- dmg_target_scores(G, target, d - 2L)
+  raw <- dmg_target_scores(G, target, d - 2L)
+  Gmax <- find_max_dmg(G, d - 2L)
+  sc <- dmg_target_scores(Gmax, target, d - 2L)
+  stopifnot(abs(sc$sep - raw$sep) < 1e-12)
 
   # mu-FCI rebuilt from the regenerated tests (check of the regeneration).
   prep <- dmg_prepare_pair(tests, V, alpha, "none")
   pc <- dmg_target_scores(prep$pc, target, d - 2L)
   data.frame(data_id = id, granger_shd = sc$shd, granger_sep = sc$sep,
-             granger_edges = sum(G$M1) - d,
+             granger_shd_raw = raw$shd, granger_edges = sum(G$M1) - d,
              pc_shd_rebuilt = pc$shd, pc_sep_rebuilt = pc$sep)
 }, mc.cores = cores)
 bad <- vapply(rows, inherits, TRUE, "try-error")
@@ -77,7 +81,7 @@ summ <- do.call(rbind, lapply(split(res, list(res$M2prob, res$d, res$n)), functi
              sep_glip = mean(z$glip_sep), sep_fci = mean(z$pc_sep),
              sep_granger = mean(z$granger_sep), se_granger = se(z$granger_sep),
              shd_glip = mean(z$glip_shd), shd_fci = mean(z$pc_shd),
-             shd_granger = mean(z$granger_shd),
+             shd_granger = mean(z$granger_shd), shd_granger_raw = mean(z$granger_shd_raw),
              glip_better = sum(z$glip_sep < z$granger_sep),
              glip_worse = sum(z$glip_sep > z$granger_sep))
 }))
