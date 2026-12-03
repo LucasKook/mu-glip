@@ -2,8 +2,8 @@
 .Rhistory
 .RData
 .DS_Store
-runs/
-figures/
+/runs/
+/figures/
 .venv*/
 __pycache__/
 .pytest_cache/

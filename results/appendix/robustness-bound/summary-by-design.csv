@@ -1,0 +1,5 @@
+"d","M2prob","fits","D_min","D_median","D_max","within","within_sep_zero","within_certified","outside_sep_zero","outside"
+3,0,599,1,2,2,0,0,0,302,599
+4,0,824,1,2,5,54,54,54,466,770
+3,0.3,574,1,1,2,0,0,0,216,574
+4,0.3,740,1,1,4,5,5,5,242,735

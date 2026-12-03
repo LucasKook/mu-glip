@@ -22,7 +22,7 @@ the experiments (see below).
 | `inst/code/run-experiment.sh` | Launcher for the three experiments (stages: design, data, lpcmci, cache, fit, select, analyse) |
 | `inst/code/*.R` | Experiment, analysis and figure scripts used by the launcher and by `reproduce/` |
 | `inst/code/appendix/` | Supporting analyses of the appendix (sortability, test errors, calibration, drift checks) |
-| `reproduce/` | One script per step: `setup.sh`, `smoke.sh`, `e1.sh`, `e2.sh`, `e3.sh`, `appendix.sh`, `cut.sh`, `figures.sh` |
+| `reproduce/` | One script per step: `setup.sh`, `smoke.sh`, `e1.sh`, `e2.sh`, `e3.sh`, `appendix.sh`, `extensions.sh`, `cut.sh`, `figures.sh` |
 | `results/` | Figure inputs of the paper (same layout as the run directories `runs/`, trimmed to what the figure scripts read) |
 
 ## Requirements
@@ -92,6 +92,7 @@ parallel fits). Only one machine should use a Gurobi WLS licence at a time.
 | Finite-sample recovery (Sec. 4.2, App. B) | `bash reproduce/e2.sh` | 3,600 fits + 3,600 LPCMCI runs; weak learning 1,800 fits | about 5 h + 11 h |
 | Air-quality data (Sec. 4.3, App. C) | `bash reproduce/e3.sh` | 186 + 3,100 window fits, 50 full-series fits; refits with tie breaking and knowledge (3 x 3,100 + 100) | a few hours |
 | Supporting analyses (App. B.1-B.4, C.7, D) | `bash reproduce/appendix.sh` | data and tests only | under an hour |
+| Robustness bound, Granger baseline, nonlinear data with the GCM test (appendices "Robustness and consistency", "A full-conditioning Granger baseline", "Nonlinear dynamics and a nonparametric test"; after `e1.sh` and `e2.sh`) | `bash reproduce/extensions.sh` | 900 fits of a VAR(1) panel with bidirected-edge probability 0.3; 400 series with GCM tests | a few hours |
 | Cut encoding (appendix "The Cut Encoding"; after `e1.sh`) | `bash reproduce/cut.sh` | 6,300 fits, 60 s and one thread each | about an hour |
 | Figures and generated tables | `bash reproduce/figures.sh` | | minutes |
 
@@ -112,7 +113,10 @@ outputs of the runs:
 |---|---|
 | Sec. 4.1, App. A | `runs/e1/analysis-selected` (paired summaries, coverage, solver status), `runs/e1/tables` |
 | Sec. 4.2, App. B.5 | `runs/e2-var*/analysis-selected`, `analysis-lpcmci` (LPCMCI completion, run times), `runs/e2-var*/fallback/scores.csv` |
-| App. B.6 (weak learning) | `runs/e2-weak/analysis-selected` |
+| App. B, weak learning | `runs/e2-weak/analysis-selected` |
+| App. A (corrupted sets of tests that equal another graph's model), appendix "Robustness and consistency" (size of D) | `runs/appendix/robustness-bound` |
+| App. B, Granger baseline | `runs/appendix/granger-bid0p1`, `runs/appendix/granger-bid0p3` (incl. `population.csv`, oracle decisions) |
+| App. B, nonlinear data and the GCM test | `runs/appendix/gcm-nonlinear` |
 | App. B.1, B.2, B.3, B.4 | `runs/appendix/{sortability,test-quality,pvalue-quality,population-var*}` |
 | Sec. 4.3, App. C.1-C.3, C.5 | LPCMCI and log weights: `runs/e3/analysis-selected`, `runs/e3/analysis-lpcmci`, `runs/e3/tables`; μ-GLIP and μ-FCI (tie breaking): `runs/e3-knowledge/paper-inputs/single-subset.csv`, `runs/e3-knowledge/paper-inputs/subsets` |
 | App. C.4 (tie breaking) | `runs/e3-knowledge/summary/{per-window,per-subset}.csv` (methods GLIP, GLIPTB) |

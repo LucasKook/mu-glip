@@ -16,3 +16,11 @@ Rscript inst/code/paper-figures.R e3 "$r/e3-knowledge/paper-inputs/fig" "$r/e3/t
   "$r/e3-knowledge/paper-inputs/subsets" "$r/e3-knowledge/paper-inputs/drift" "$out"
 Rscript inst/code/paper-figures.R pq "$r/appendix/pvalue-quality/summary.csv" "$out"
 Rscript inst/code/paper-figures.R size "$r/appendix/encoding-size/sizes.csv" "$out"
+# Tables of the additional analyses (reproduce/extensions.sh), if present.
+if [ -f "$r/appendix/granger-bid0p3/summary.csv" ]; then
+  Rscript inst/code/appendix/granger-table.R "$r/appendix/granger-bid0p1/summary.csv" \
+    "$r/appendix/granger-bid0p3/summary.csv" "$out/e2-granger.tex"
+fi
+if [ -f "$r/appendix/gcm-nonlinear/results.csv" ]; then
+  Rscript inst/code/appendix/gcm-table.R "$r/appendix/gcm-nonlinear/results.csv" "$out/e2-gcm"
+fi
