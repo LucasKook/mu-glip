@@ -93,8 +93,8 @@ paper_e1 <- function(fig_dir, tab_dir, out_dir) {
   save_paper(curve(m[m$metric == "sep" & m$M2prob == 0, ], lower_better("SEP")),
              out_dir, "e1-sep-full-main", column_width, 3.2)
   # Appendix: SEP partially observed, SHD both designs.
-  save_paper(curve(m[m$metric == "sep" & m$M2prob > 0, ], lower_better("SEP")) + paper_theme(8.5),
-             out_dir, "e1-sep-partial", text_width * .75, 4.2)
+  save_paper(curve(m[m$metric == "sep" & m$M2prob > 0, ], lower_better("SEP")) + paper_theme(8),
+             out_dir, "e1-sep-partial", text_width * .5, 3.4)
   # Appendix: SHD for both designs side by side, one shared legend.
   shd <- lapply(c(0, .3), function(des) {
     curve(m[m$metric == "shd" & m$M2prob == des, ], lower_better("SHD")) + paper_theme(8) +
