@@ -2,7 +2,7 @@
 ### full-conditioning Granger baseline"): random designs (VAR(1) panel fully
 ### observed and with bidirected-edge probability 0.1 and 0.3) and district
 ### designs (granger-district.R), with the SEP of the Granger graph from oracle
-### decisions (n = infinity) in every row. Inputs: summary.csv of
+### decisions (column "Granger Oracle") in every row. Inputs: summary.csv of
 ### dmg-granger-baseline.R for the panels with bidirected .1 and .3,
 ### summary.csv of granger-log.R (mu-GLIP with log weights), population.csv of
 ### granger-population.R for bidirected .1 and .3, and summary.csv of
@@ -63,6 +63,6 @@ tex <- c(
   "\\toprule",
   " & & & \\multicolumn{5}{c}{SEP $\\downarrow$} & \\multicolumn{4}{c}{SHD $\\downarrow$} \\\\",
   "\\cmidrule(lr){4-8}\\cmidrule(lr){9-12}",
-  "Design & $d$ & $n$ & \\muGLIP{} & log & \\muFCI{} & Granger & Granger, $n=\\infty$ & \\muGLIP{} & log & \\muFCI{} & Granger \\\\",
+  "Design & $d$ & $n$ & \\muGLIP{} & log & \\muFCI{} & Granger & Granger Oracle & \\muGLIP{} & log & \\muFCI{} & Granger \\\\",
   "\\midrule", rows, "\\bottomrule", "\\end{tabular}")
 writeLines(tex, args[7])
