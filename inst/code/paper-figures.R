@@ -91,7 +91,7 @@ paper_e1 <- function(fig_dir, tab_dir, out_dir) {
   }
   # Main text: SEP, fully observed.
   save_paper(curve(m[m$metric == "sep" & m$M2prob == 0, ], lower_better("SEP")),
-             out_dir, "e1-sep-full-main", column_width, 3.2)
+             out_dir, "e1-sep-full-main", column_width, 2.8)
   # Appendix: SEP partially observed, SHD both designs.
   save_paper(curve(m[m$metric == "sep" & m$M2prob > 0, ], lower_better("SEP")) + paper_theme(8),
              out_dir, "e1-sep-partial", text_width * .5, 3.4)
@@ -191,7 +191,7 @@ paper_e3 <- function(fig_dir, tab_dir, subset_dir, drift_dir, out_dir) {
       labs(x = NULL, y = NULL)
   }
   save_paper(box(long[long$role == "primary", ]), out_dir, "e3-subsets-main",
-             column_width, 2)
+             column_width, 1.75)
   save_paper(box(long[long$role == "sensitivity" & long$method != "LPCMCI", ]) +
                paper_theme(8.5) + theme(axis.text.x = element_blank()),
              out_dir, "e3-subsets-twoyear", text_width * .7, 2.4)
@@ -325,7 +325,8 @@ paper_e2 <- function(out_dir, weak_dir, score_dirs) {
   for (des in designs) {
     tag <- if (des == 0) "full" else "partial"
     save_paper(curve(m[m$metric == "sep" & m$M2prob == des, ], lower_better("SEP")),
-               out_dir, paste0("e2-sep-", tag), column_width, height)
+               out_dir, paste0("e2-sep-", tag), column_width,
+               if (des == 0) .87 * height else height)
   }
   # Appendix: SHD and exact recovery, both designs side by side.
   side <- function(metric, ylab) {
