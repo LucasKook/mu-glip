@@ -2,7 +2,7 @@
 
 Reproducibility materials for
 
-> Lucas Kook and Søren Wengel Mogensen. Exact Learning of Time Series Graphs via
+> Søren Wengel Mogensen and Lucas Kook. Exact Learning of Time Series Graphs via
 > Integer Programming. arXiv preprint (link to follow).
 
 This repository contains the code for every experiment in the paper, as the R
@@ -38,7 +38,7 @@ the experiments (see below).
   are cached in the run directories.
 * Python 3 with tigramite 5.2.10.1 for the LPCMCI competitor (created by
   `inst/code/setup-python.sh`); point `LPCMCI_PYTHON` to its interpreter.
-* For the cut encoding (Appendix "The Cut Encoding"), Python 3 with gurobipy
+* For the cut encoding (App. F), Python 3 with gurobipy
   13.0.3, numpy and networkx at the versions in `inst/python/requirements.txt`
   (created by `inst/code/setup-python-glipcut.sh`); point `GLIPCUT_PYTHON` to
   its interpreter.
@@ -93,7 +93,7 @@ parallel fits). Only one machine should use a Gurobi WLS licence at a time.
 | Air-quality data (Sec. 4.3, App. C) | `bash reproduce/e3.sh` | 186 + 3,100 window fits, 50 full-series fits; refits with tie breaking and knowledge (3 x 3,100 + 100) | a few hours |
 | Supporting analyses (App. B.1-B.4, C.7, D) | `bash reproduce/appendix.sh` | data and tests only | under an hour |
 | Robustness bound, Granger baseline, nonlinear data with the GCM test (appendices "Robustness and consistency", "A full-conditioning Granger baseline", "Nonlinear dynamics and a nonparametric test"; after `e1.sh` and `e2.sh`) | `bash reproduce/extensions.sh` | 900 fits of a VAR(1) panel with bidirected-edge probability 0.3; 1,350 log-weight fits; 1,000 series with one large district (4,000 fits); 400 series with GCM tests | a few hours |
-| Cut encoding (appendix "The Cut Encoding"; after `e1.sh`) | `bash reproduce/cut.sh` | 6,300 fits, 60 s and one thread each | about an hour |
+| Cut encoding (App. F; after `e1.sh`) | `bash reproduce/cut.sh` | 6,300 fits, 60 s and one thread each | about an hour |
 | Figures and generated tables | `bash reproduce/figures.sh` | | minutes |
 
 `reproduce/figures.sh` writes every figure of the paper to `figures/<id>.pdf`
@@ -113,18 +113,18 @@ outputs of the runs:
 |---|---|
 | Sec. 4.1, App. A | `runs/e1/analysis-selected` (paired summaries, coverage, solver status), `runs/e1/tables` |
 | Sec. 4.2, App. B.5 | `runs/e2-var*/analysis-selected`, `analysis-lpcmci` (LPCMCI completion, run times), `runs/e2-var*/fallback/scores.csv` |
-| App. B, weak learning | `runs/e2-weak/analysis-selected` |
-| App. A (corrupted sets of tests that equal another graph's model), appendix "Robustness and consistency" (size of D) | `runs/appendix/robustness-bound` |
-| App. B, Granger baseline | `runs/appendix/granger-bid0p1`, `runs/appendix/granger-bid0p3` (incl. `population.csv`, oracle decisions), `runs/appendix/granger-log` (μ-GLIP with log weights), `runs/appendix/granger-district` (graphs with one large district; `per-case.csv` incl. the Granger graph from oracle decisions) |
-| App. B, nonlinear data and the GCM test | `runs/appendix/gcm-nonlinear` |
+| App. B.8 (weak learning) | `runs/e2-weak/analysis-selected` |
+| App. A (corrupted sets of tests that equal another graph's model), App. E.7 (size of D) | `runs/appendix/robustness-bound` |
+| App. B.6 (Granger baseline) | `runs/appendix/granger-bid0p1`, `runs/appendix/granger-bid0p3` (incl. `population.csv`, oracle decisions), `runs/appendix/granger-log` (μ-GLIP with log weights), `runs/appendix/granger-district` (graphs with one large district; `per-case.csv` incl. the Granger graph from oracle decisions) |
+| App. B.7 (nonlinear data and the GCM test) | `runs/appendix/gcm-nonlinear` |
 | App. B.1, B.2, B.3, B.4 | `runs/appendix/{sortability,test-quality,pvalue-quality,population-var*}` |
 | Sec. 4.3, App. C.1-C.3, C.5 | LPCMCI and log weights: `runs/e3/analysis-selected`, `runs/e3/analysis-lpcmci`, `runs/e3/tables`; μ-GLIP and μ-FCI (tie breaking): `runs/e3-knowledge/paper-inputs/single-subset.csv`, `runs/e3-knowledge/paper-inputs/subsets` |
 | App. C.4 (tie breaking) | `runs/e3-knowledge/summary/{per-window,per-subset}.csv` (methods GLIP, GLIPTB) |
 | App. C.6 (variable subsets) | `runs/e3-knowledge/paper-inputs/subsets` |
 | App. C.7 (drift) | `runs/e3-knowledge/paper-inputs/drift`, `runs/appendix/winter-check` |
 | App. C.8 (background knowledge) | `runs/e3-knowledge/summary/{per-window,per-subset,paired,drift-per-window,drift-paired}.csv` (method GLIPBK) |
-| Appendix "The Cut Encoding" | `runs/cut/compare/{e1-paired,summary}.csv` (shipped in `results/cut`) |
-| Sec. 4.4, App. D (size of the encoding) | `runs/appendix/encoding-size/sizes.csv` (`verify.csv` checks the closed form against built models) |
+| App. F (cut encoding) | `runs/cut/compare/{e1-paired,summary}.csv` (shipped in `results/cut`) |
+| Sec. 3.1, App. D (size of the encoding) | `runs/appendix/encoding-size/sizes.csv` (`verify.csv` checks the closed form against built models) |
 
 ## Launcher settings
 
