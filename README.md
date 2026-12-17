@@ -3,7 +3,8 @@
 Reproducibility materials for
 
 > Søren Wengel Mogensen and Lucas Kook. Exact Learning of Time Series Graphs via
-> Integer Programming. arXiv preprint (link to follow).
+> Integer Programming. arXiv:2612.26653, 2026.
+> https://arxiv.org/abs/2612.26653
 
 This repository contains the code for every experiment in the paper, as the R
 package `muglip` (μ-GLIP: the integer-programming encoding of
